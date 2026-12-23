@@ -23,13 +23,13 @@ quizzes:
   solutions: 
 - name: Quiz 6
   topic: Graph Theory
-  blank:  M113-F25-Quiz-7.pdf
-  solutions:
+  blank:  M113-F25-Quiz-6.pdf
+  solutions: 
 - name: Quiz 7
   topic: Encryption
   blank:  M113-F25-Quiz-7.pdf
-  solutions:
+  solutions: M113-F25-Quiz-7-solutions.pdf
 - name: Quiz 8
   topic: Encryption/Finance
-  blank:  M113-F25-Quiz-7.pdf
-  solutions:
+  blank:  M113-F25-Quiz-8.pdf
+  solutions: M113-F25-Quiz-8-solutions.pdf

@@ -32,7 +32,17 @@ quizzes:
   blank: quiz06v2.pdf
   solutions: quiz06v2-s.pdf
 - name: Quiz 7
-  date: October 16, 2026
+  date: October 31, 2026
   topic:  Scheduling
   blank: quiz07.pdf
   solutions: quiz07-s.pdf
+- name: Quiz 8
+  date: November 7, 2026
+  topic:  Cryptography
+  blank: quiz08-async.pdf
+  solutions: quiz08-async-s.pdf
+- name: Finance Big Quiz
+  date: December 3, 2026
+  topic:  Finance
+  blank: financeQuiz-V3.pdf
+  solutions: financeQuiz-V3-s.pdf

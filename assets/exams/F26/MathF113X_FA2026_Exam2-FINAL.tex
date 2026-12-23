@@ -1,0 +1,733 @@
+\documentclass[12pt]{article}
+%packages
+\usepackage[top=1in, bottom=1in, left=.75in, right=.75in]{geometry}
+\usepackage{amsmath, enumerate, amssymb}
+\usepackage{fancyhdr}
+\usepackage{graphicx, xcolor, setspace, array, tabularx}
+\usepackage{txfonts}
+\usepackage{multicol,coordsys,pgfplots}
+\usepackage[scaled=0.86]{helvet}
+\usepackage{anyfontsize}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{calc,arrows.meta}
+
+%\usepackage{tikz, pgfplots}
+
+\usetikzlibrary{calc,trees,positioning,arrows,fit,shapes,through, backgrounds}
+\usetikzlibrary{patterns}
+
+\usetikzlibrary{decorations.markings}
+\usetikzlibrary{arrows}
+
+%\usepackage{pgfplots}
+
+
+% specials
+\renewcommand{\emph}[1]{\textsf{\textbf{#1}}}
+\def\ra{\rightarrow}
+\pgfplotsset{compat = newest}
+\newcommand{\blank}[1]{\rule{#1}{0.75pt}}
+\pgfplotsset{my style/.append style={axis x line=middle, axis y line=
+middle, xlabel={$x$}, ylabel={$y$}}}
+\newcommand{\be}{\begin{enumerate}}
+\newcommand{\ee}{\end{enumerate}}
+\newcommand{\ans}[1][1in]{\rule{#1}{.5pt}}
+\newcommand{\ul}[1]{\underline{#1}}
+\let\ds\displaystyle
+\def\continued{{\emph {Continued....}}}
+\def\continuing{{\emph {Problem \arabic{probcount} continued....}}\par\vskip 4pt}
+
+%page setup
+\parindent 0pt
+\parskip 4pt
+\pagestyle{fancy}
+\fancyfoot[C]{\emph{\thepage}}
+\fancyfoot[R]{} %%%%%% <-- Version Info
+\fancyhead[L]{\ifnum \value{page} > 1\relax\emph{Math F113X: Exam 2}\fi}
+\fancyhead[R]{\ifnum \value{page} > 1\relax\emph{Fall 2026}\fi}
+\headheight 15pt
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Problem Set up 
+%% REALLY?
+\newcounter{probcount}
+\newcounter{subprobcount}
+\newcommand{\thesubproblem}{\emph{\alph{subprobcount}.}}
+\def\problem#1{\setcounter{subprobcount}{0}%
+\addtocounter{probcount}{1}{\emph{\arabic{probcount}.\hskip 1em(#1)}}\par}
+\def\subproblem#1{\par\hangindent=1em\hangafter=0{%
+\addtocounter{subprobcount}{1}\thesubproblem\emph{#1}\hskip 1em}}
+\def\probskip{\vskip 10pt}
+\def\medprobskip{\vskip 2in}
+\def\subprobskip{\vskip 45pt}
+\def\bigprobskip{\vskip 4in}
+\newenvironment{subproblems}{%
+\begin{enumerate}%
+\setcounter{enumi}{\value{subprobcount}}%
+\renewcommand{\theenumi}{\emph{\alph{enumi}}}}%
+{\setcounter{subprobcount}{\value{enumi}}\end{enumerate}}
+
+%%%%%
+% Document Begins
+\begin{document}
+
+{\emph{\fontsize{26}{28}\selectfont Fall 2026 \hfill
+\hfill Math F113X}}
+
+\begin{center}
+{\emph{
+{\fontsize{32}{36}\selectfont Math F113X Exam 2}}
+}
+\end{center}
+
+\vfill
+\emph{\fontsize{18}{22}\selectfont Name:\underline{\hspace{2in}}\hspace{2cm} Instructor: \underline{\hspace{2in}}}\\
+
+
+\vfill
+{\fontsize{18}{22}\selectfont\emph{Rules:}}
+
+\begin{itemize}
+\item Partial credit will be awarded, but you must show your work.
+
+\item You may have a $3'' \times 5'' $ notecard with writing on both sides.
+
+\item Calculators are allowed. 
+
+\item Turn off anything that might go beep during the exam.
+
+\end{itemize}
+
+
+
+
+Good luck!
+
+\vfill
+\def\emptybox{\hbox to 2em{\vrule height 16pt depth 8pt width 0pt\hfil}}
+\def\tline{\noalign{\hrule}}
+\centerline{\vbox{\offinterlineskip
+{
+\bf\sf\fontsize{18pt}{22pt}\selectfont
+\hrule
+\halign{
+\vrule#&\strut\quad\hfil#\hfil\quad&\vrule#&\quad\hfil#\hfil\quad
+&\vrule#&\quad\hfil#\hfil\quad&\vrule#\cr
+height 3pt&\omit&&\omit&&\omit&\cr
+&Problem&&Possible&&Score&\cr\tline
+height 3pt&\omit&&\omit&&\omit&\cr
+&1&& 12 &&\emptybox&\cr\tline
+&2&& 12	&&\emptybox&\cr\tline
+&3&& 20	&&\emptybox&\cr\tline
+&4&& 8	&&\emptybox&\cr\tline
+&5&& 7	&&\emptybox&\cr\tline
+&6&& 12	&&\emptybox&\cr\tline
+&7&& 15	&&\emptybox&\cr\tline
+&8&& 14	&&\emptybox&\cr\tline
+%&9&&	&&\emptybox&\cr\tline \tline \tline
+&Extra Credit&&(5)&&\emptybox&\cr\tline\tline \tline
+&Total&&100&&\emptybox&\cr
+}\hrule}}}
+
+\newpage
+
+
+
+\problem{12 points}  Joseph and Helga buy three pints of ice cream to split. They
+  spend a total of \$18 and get one pint of vanilla, one pint of salted
+  licorice, and one pint of maple pecan. Their valuations for the ice cream flavors are shown in the table.
+
+      \begin{center}
+        \begin{tabular}{c||c|c|c|c}
+          party & vanilla & salted licorice & maple pecan & total value \\ \hline \hline
+          Joseph & \$9 & \$0 & \$9 & \$18 \\ \hline
+          Helga & \$6 & \$9 & \$3 & \$18
+        \end{tabular}
+      \end{center}
+
+  \begin{subproblems}
+    \item Suppose they decide to split the ice cream using the \emph{
+        Divider-Chooser} method with \emph{Helga} as the divider. Find and draw a way
+      that Helga could divide the ice cream. Provide a brief explanation or
+      calculation to explain why this division works. (V=Vanilla, SL=Salted Licorice, MP=Maple Pecan)
+
+        \begin{tikzpicture}[scale=0.7]
+          \def\r{2}
+          \draw (0,0) circle (\r cm);
+          \filldraw[fill= gray!20 ] (0,0) -- (0:\r) arc (0:120:\r) -- (0,0);
+          \path (60:1.2) node[]{{{\scriptsize SL}}};
+          \filldraw[fill = gray!60 ] (0,0) -- (120:\r) arc (120:240:\r) -- (0,0);
+          \path (120+60:\r/2) node[]{{{\scriptsize MP}}};
+          \path (-60:\r/2) node[]{{{\scriptsize V}}};
+        \end{tikzpicture}
+
+      \item Suppose instead that they decide to split the ice cream
+        using the \emph{Divider-Chooser} method but with \emph{Joseph} as the
+        divider. Joseph divides the ice cream into Share 1, which consists of
+        the pint of Vanilla and the pint of Salted Licorice and Share 2, which
+        consists of the pint of Maple Pecan. Complete the
+        Divider-Chooser method. You should include the final outcome for each
+        party, but must also describe the process (list the steps) that
+        they take to arrive at that outcome. Justify any decisions that either
+        party makes along the way.
+
+        \vfill
+
+        Joseph's ice cream \ans \hspace{2cm} Helga's ice cream \ans
+    \end{subproblems}
+		
+		\newpage
+
+\problem{12 points} Skylar, Carla, Maxine, and Christina are dividing
+a piece of land that has been appraised at \$100,000, using the
+\emph{lone-divider method}. The divider splits the land into four
+pieces. The values of the four pieces of land in
+the eyes of each player, in \emph{thousands of dollars} are shown
+below.
+
+
+
+\begin{center}
+
+\begin{tabular}{l | c |c|c|c }
+\hline
+ & Piece 1 & Piece 2 & Piece 3 & Piece 4 \\ \hline
+Skylar    & 33 & 30 & 18 & 19 \\ \hline
+Maxine    & 41 & 17 & 23 & 19 \\ \hline
+Carla     & 22 & 27 & 18 & 33 \\ \hline
+Christina & 25 & 25 & 25 & 25 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{subproblems}
+\item What is a \emph{fair share} in thousands of dollars?
+
+\vfill
+
+\item Who was the Lone Divider? How do you know?
+
+\vfill
+
+\item \emph{Circle} the bids in the table above that are fair shares for each person.
+
+\item Is it possible to allocate the pieces so that everyone has a fair share? If so, say what the allocation is. If not, explain why not and say what happens next in the process.
+\vfill
+
+\vfill
+
+\vfill
+
+\item Suppose Carla changes her mind and decides she values Piece 1 at \$33,000 and Piece 4 at \$22,000. The revised bid table is below.
+
+\begin{tabular}{l | c |c|c|c }
+\hline
+ & Piece 1 & Piece 2 & Piece 3 & Piece 4 \\ \hline
+Skylar    & 33 & 30 & 18 & 19 \\ \hline
+Maxine    & 41 & 17 & 23 & 19 \\ \hline
+Carla     & 33 & 27 & 18 & 22 \\ \hline
+Christina & 25 & 25 & 25 & 25 \\ \hline
+\end{tabular}
+
+Is it possible to allocate the pieces so that everyone has a fair share? If so, say what the allocation is. If not, explain why not and say what happens next in the process.
+
+\vfill
+
+\vfill
+
+\vfill
+\end{subproblems}
+
+\newpage
+
+\problem{20 points} (6 points) Three siblings, Alex, Blake, and Casey, are using the method of sealed bids to divide up four items from a cabin: a snowmachine, a rustic sofa, a handmade quilt, and a cast-iron wood stove.
+
+\begin{subproblems}
+\item \emph{ Fill in the blanks in the table below. }
+%\begingroup
+
+\hspace{-.5cm}
+%\setlength{\tabcolsep}{10pt} % Default value: 6pt
+\renewcommand{\arraystretch}{1.5} % Default value: 1
+\begin{tabularx}{\textwidth}{ |p{2in} || >{\centering\arraybackslash}X | >{\centering\arraybackslash}X | >{\centering\arraybackslash}X | }
+\hline
+& Alex & Blake & Casey \\ \hline \hline
+snowmachine & \$1900 & \$1550 & \$1800 \\ \hline
+sofa & \$750 & \$600 & \$450 \\ \hline 
+quilt & \$200 &  \$150 & \$300\\\hline
+woodstove & \$600 & \$700& \$750\\\hline \hline
+total bid & \$3450 & \$3000 &\$3300 \\ \hline
+ What is each person's \emph{fair share}?& & & \\ \hline
+ \emph{award} (who gets what item)& & & \\ \hline
+{award value}&  &  & \\ \hline
+  How much money does each person \emph{pay in} or \emph{receive} from the holding pile? &&  & \\ \hline
+ Determine the surplus. &\multicolumn{3}{c|}{\quad} \\ \hline
+ Determine each person's fair share of the  surplus. &&&\\ \hline
+\end{tabularx}
+
+\vfill
+\item  Determine the Final Allocation by filling out each blank below.
+
+
+\renewcommand{\arraystretch}{1.5} 
+%\begin{tabular}{ | l || >{\centering\arraybackslash}p{4cm}| >{\centering\arraybackslash}p{4cm} |>{\centering\arraybackslash}p{4cm} |}
+\begin{tabularx}{\textwidth}{ | l || >{\centering\arraybackslash}X | >{\centering\arraybackslash}X | >{\centering\arraybackslash}X | }
+\hline
+\multicolumn{4}{| c |}{Summary of Final Allocation}\\
+\hline
+person& items & total cash & paid or received? \\
+
+\hline
+
+Alex&&&\\
+
+\hline
+
+Blake &&&\\
+\hline
+
+Casey &&&\\
+\hline
+\end{tabularx}
+
+\item Is this a fair allocation? Explain how you know.
+
+\vfill
+
+\end{subproblems}
+
+
+  \newpage
+  
+\problem{8 points}
+ Given the graph below, use Kruskal's algorithm to find a minimum cost spanning tree. The edges in sorted order have been provided to you. Draw the minimum cost spanning tree on the blank copy of the graph, and indicate for each edge in the chart whether you are using it or not.
+
+
+
+
+\tikzset{vtx/.style={draw, circle, inner sep=1pt},
+         lbl/.style={font=\scriptsize, inner sep=1pt, fill=white}}
+         
+\newcommand{\gvertices}{%
+  \node[vtx] (A) at (0,0) {A};
+  \node[vtx] (B) at (2,0) {B};
+  \node[vtx] (C) at (4,0) {C};
+  \node[vtx, below = of A] (D)  {D};
+  \node[vtx, below = of B] (E)  {E};
+  \node[vtx, below = of C] (F)  {F};
+    \node[vtx, below = of E] (S)  {S};
+        \node[vtx, above = of B] (T)  {T};
+}
+
+%
+%---------------------------------------------- (1) the graph
+\begin{minipage}[t]{0.35\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[baseline=(current bounding box.north), ]
+  \gvertices
+  \foreach \i/\j/\k in {A/B/21, A/T/27, T/B/12, T/C/15, A/D/8, B/E/21, C/F/9, D/E/2, E/S/9, D/S/12, S/F/24, B/C/6, B/F/2, E/F/18, A/E/5}{
+    \draw (\i) -- node[midway,lbl]{\k} (\j);}
+%  \draw (A) -- node[lbl, pos=.6]{9} (C);
+\end{tikzpicture}
+\end{minipage}%
+%---------------------------------------------- (2) the chart
+\begin{minipage}[t]{0.28\textwidth}
+\vspace{0pt}\centering
+{\small
+\renewcommand{\arraystretch}{1}
+\begin{tabular}{|c|c|c|}
+\hline
+{edge} & {weight} & used? \\ \hline
+BF & 2 & \\ \hline
+DE & 2 & \\ \hline
+AE & 5 & \\ \hline
+BC & 6 & \\ \hline
+AD & 8 & \\ \hline
+CF & 9 & \\ \hline
+ES & 9  &\\ \hline
+BT & 12& \\ \hline
+DS & 12 &\\ \hline
+CT & 15 &\\ \hline
+EF & 18& \\ \hline
+AB & 21& \\ \hline
+BE & 21 &\\ \hline
+FS & 24 &\\ \hline
+AT & 27 &\\ \hline
+\end{tabular}
+}
+\end{minipage}%
+%
+%---------------------------------------------- (3) blank copy
+\begin{minipage}[t]{0.35\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[baseline=(current bounding box.north),vtx/.style={draw, circle, inner sep = 1 pt}, lbl/.style={font = \scriptsize, inner sep = 1 pt, fill = white}, ]
+  \gvertices
+\end{tikzpicture}
+\end{minipage}
+
+\bigskip
+
+ What is the total weight of the spanning tree? \ans
+
+%%%%%%%%%%%%%
+
+\problem{7 points} Consider the graph shown below.
+
+\begin{subproblems}
+%\item Without drawing anything, how do you know this graph does \emph{not} have an Euler circuit?
+
+%\vspace{1cm}
+
+\item Without drawing anything, how do you know this graph has an Euler path?
+
+\bigskip
+
+%\vspace{1in}
+
+\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center),lbl/.style={inner sep = 1pt, fill = white}, vtx/.style = {circle, draw, inner sep=1pt}, scale = 1.5]
+\node[vtx] (a) at (0,2) {A};
+\node[vtx] (b) at (0,1) {B};
+\node[vtx] (c) at (0,0){C};
+%\node[vtx] (d) at (0,-1){D};
+\node[vtx] (e) at (1,1){E};
+\node[vtx] (f) at (1,0){F};
+\node[vtx] (g) at (1,2){G};
+\node[vtx] (h) at (2,1){H};
+\node[vtx] (i) at (2,0){I};
+\foreach \i/\j in {a/b,b/c,f/e,e/g,g/h,h/i,i/f,b/e,c/f,e/h, a/g, b/f}{\draw (\i) -- (\j);}
+\end{tikzpicture}
+
+\bigskip
+
+\item \emph{Draw} the Euler path on the graph as one continuous path (you could follow it without picking up your pencil), slightly away from the edges and vertices. Mark your \emph{start} and \emph{stop} vertices.
+
+Also \emph{write} the vertices in order: \hrulefill
+
+\end{subproblems}
+
+\newpage
+
+\problem{12 points} For each of the following scenarios, determine what the vertices, edges, and weights represent. Be specific. Then circle which graph-theoretic object could help you answer the question.
+\begin{subproblems}
+  \item You are planning a trip to Europe and want to visit Stuttgart,
+    Brussles, Prague, Copenhagen, and Stockholm. You plan to travel
+    between these cities using only direct flights and want to visit each
+    city exactly once. How can you plan your route so as to spend as
+    little time in flight as possible?
+    
+    vertices represent: \hrulefill\
+    
+    edges represent: \hrulefill\
+    
+    weights represent: \hrulefill
+
+    Which the graph theoretic object would you need to use to help you answer the question? (circle)
+
+\bigskip
+    {\bf Minimum-cost spanning tree} \hfill {\bf Euler circuit} \hfill {\bf Hamiltonian circuit}
+
+\vfill
+
+  \item An employee at a grocery store must mop every aisle in the
+    store over the course of their shift. How can they achieve this while
+    backtracking as little as possible?
+
+    
+    vertices represent: \hrulefill\    
+    
+    edges represent: \hrulefill\
+    
+  weights represent: \hrulefill
+
+    Which the graph theoretic object would you need to use to help you answer the question? (circle)
+
+\bigskip
+    {\bf Minimum-cost spanning tree} \hfill {\bf Euler circuit} \hfill {\bf Hamiltonian circuit}
+
+\vfill
+
+  \item The Faroe Islands consists of 18 major islands, many of which
+    are only accessible via ferry or helicopter, though many tunnels have
+    been built over the last few decades to allow car travel between
+    islands. How can the government construct tunnels so that it is
+    possible to drive from any major island to any other major island
+    while keeping construction costs as low as
+    possible?
+    
+    vertices represent: \hrulefill \
+    
+    edges represent: \hrulefill\
+    
+    weights represent: \hrulefill
+
+  Which the graph theoretic object would you need to use to help you answer the question? (circle)
+\bigskip
+
+    {\bf Minimum-cost spanning tree} \hfill {\bf Euler circuit} \hfill {\bf Hamiltonian circuit}
+
+\vfill
+    \end{subproblems}
+
+    \newpage
+
+
+
+
+\newpage
+
+
+
+
+\problem{15 points} In a certain city there is a river running through the middle of the city. There are three islands and 7 bridges, as shown in the figure. Each bridge features a different architectural style, and tourists often come to the city just to see the different bridges.
+
+A tourist wants to start at the south   bank, stroll across every bridge at least once, and return to their starting place at the end of their trip. Some of the bridges have tolls, as shown. The situation is modeled by the graph shown to the right.
+
+%\item {} Make a graph model of this scenario. (This means draw a graph that represents the situation.) Draw your graph to the right of the picture. Make it large enough to be easily readable.
+
+%\bigskip
+
+\begin{tikzpicture}[baseline=(current bounding box.north),
+  bridge/.style={line width=6pt, gray!55},
+  blob/.style={draw, thick, fill=white},
+  bank/.style={thick, decorate, decoration={snake, amplitude=2pt, segment length=25pt}},
+  lbl/.style={black, inner sep=1pt, font=\small, fill=white},
+  scale = .8
+]
+% ---- landing points on the banks (the curves pass exactly through these) ----
+
+
+% ---- banks ----
+%south bank
+\draw[bank] (0,.2) -- (8,.5);
+%north bank
+\draw[bank] (0,4) -- (8,4);
+% ---- islands ----
+
+\node[draw, inner sep = 3 pt, fill =white ](A) at (1,1.5){A};
+\node[draw, circle, inner sep = 6 pt ,fill =white](B) at (3,2){B};
+\node[draw,diamond, inner sep = 4 pt ,fill =white](C) at (6,1.9){C};
+
+\path (2,4.4) node[]{North Bank};
+\path (2.5,.25) node[below]{South Bank};
+
+\begin{scope}[on background layer]
+\draw[bridge] (A) -- node[lbl]{\$1} (B);
+\draw[bridge] (B) -- node[lbl]{\$9} (C.center);
+\draw[bridge] (A) -- node[lbl]{\$1} (1,.2);
+\draw[bridge] (A) -- node[lbl]{\$2} (1,4);
+\draw[bridge] (B.center) -- node[lbl]{\$1} (3,4);
+\draw[bridge] (C.center) -- node[lbl, pos = .7]{\$1} (6,.5);
+\draw[bridge] (C.center) -- node[lbl]{\$5} (6,4);
+
+% ---- bridges  ----
+%% B to the North Bank
+%\draw[bridge] (B) -- (N1);
+%\draw[bridge] (B) -- (N3);
+%% one from C to the North Bank
+%\draw[bridge] (A) -- (B.190);
+%% A to the South Bank
+%\draw[bridge] (A) -- (S1);
+%% B to the South Bank
+%\draw[bridge] (B) -- (S4);
+%%  C to the South Bank
+%\draw[bridge] (C.south west) to[] (S2);
+%\draw[bridge] (C) -- (S3);
+%\draw[bridge] (C) -- (B);
+%\draw[bridge] (C) -- node[lbl]{\$4} (N4);
+
+\end{scope}
+
+\end{tikzpicture}
+\hspace{1in}
+\begin{tikzpicture}[baseline=(current bounding box.north),
+vtx/.style = {draw, circle, inner sep = 1 pt},
+lbl/.style={black, inner sep=2pt, font=\small, fill=white},
+scale = .8, 
+]
+\node[vtx] (B) at (0,0) {B};
+\node[vtx,left = of B] (A) {A};
+\node[vtx,right = of B] (C) {C};
+\node[vtx, above = of B] (N) {N};
+\node[vtx, below = of B] (S) {S};
+\draw (A) to[] node[lbl]{2} (N);
+\draw (C) to[] node[lbl]{5} (N);
+\draw (B) -- node[lbl]{1} (N);
+\draw (A) -- node[lbl]{1}  (B) ;
+\draw (B) -- node[lbl]{9}  (C) ;
+\draw (A) to[] node[lbl]{1}  (S) ;
+\draw (C) to[] node[lbl]{1}  (S) ;
+
+\end{tikzpicture}
+\begin{subproblems}
+\item  What is the cheapest possible cost of such a trip, and how do you know? Carefully explain your reasoning, and use graph theory terminology.
+
+\vfill
+
+\item A different tour group isn't interested in seeing all of the bridges, but instead they want a tour that starts at the south bank, visits each of the islands and the north bank \emph{exactly once}, and returns to the south bank. If such a tour exists, provide the cheapest possible tour order (and explain how you know it's the cheapest); if not, explain why it's impossible. Justify your answer.
+
+\vfill
+  
+\end{subproblems}
+
+\newpage
+\problem{14 points}
+\begin{subproblems}
+\item
+ Given the graph below, use the \emph{Nearest Neighbor Algorithm} to find a \emph{Hamiltonian Circuit}, starting at vertex $A$. \emph{List} the edges in the chart in the order you added them into the blank graph.%The edges in sorted order have been provided to you. Draw the minimum cost spanning tree on the blank copy of the graph, and indicate for each edge in the chart whether you are using it or not.
+
+
+
+
+\tikzset{vtx/.style={draw, circle, inner sep=1pt},
+         lbl/.style={font=\scriptsize, inner sep=1pt, fill=white}}
+         
+%
+%---------------------------------------------- (1) the graph
+\begin{minipage}[t]{0.35\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[baseline=(current bounding box.north), ]
+  \gvertices
+  \foreach \i/\j/\k in {A/B/21, A/T/27, T/B/12, T/C/15, A/D/8, B/E/21, C/F/9, D/E/2, E/S/9, D/S/12, S/F/24, B/C/6, B/F/2, E/F/18, A/E/5}{
+    \draw (\i) -- node[midway,lbl]{\k} (\j);}
+%  \draw (A) -- node[lbl, pos=.6]{9} (C);
+
+\path (A) node[vtx, fill = gray!50] {A};
+\end{tikzpicture}
+\end{minipage}%
+%---------------------------------------------- (2) the chart
+\begin{minipage}[t]{0.28\textwidth}
+\vspace{0pt}\centering
+\renewcommand{\arraystretch}{1}
+\begin{tabular}{|c|c|}
+\hline
+{edge} & {weight}  \\ \hline
+&  \\[120pt]  \hline
+%BF & 2 & \\ \hline
+%DE & 2 & \\ \hline
+%AE & 5 & \\ \hline
+%BC & 6 & \\ \hline
+%AD & 8 & \\ \hline
+%CF & 9 & \\ \hline
+%ES & 9  &\\ \hline
+%BT & 12& \\ \hline
+%DS & 12 &\\ \hline
+%CT & 15 &\\ \hline
+%EF & 18& \\ \hline
+%AB & 21& \\ \hline
+%BE & 21 &\\ \hline
+%FS & 24 &\\ \hline
+%AT & 27 &\\ \hline
+\end{tabular}
+\end{minipage}%
+%
+%---------------------------------------------- (3) blank copy
+\begin{minipage}[t]{0.35\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[baseline=(current bounding box.north),vtx/.style={draw, circle, inner sep = 1 pt}, lbl/.style={font = \scriptsize, inner sep = 1 pt, fill = white}, ]
+  \gvertices
+\end{tikzpicture}
+\end{minipage}
+
+\bigskip
+
+List the vertices of the circuit starting at $A$: \hrulefill Total Weight \ans
+ 
+ 
+ \item 
+ Given the graph below, use the \emph{Cheapest Link Algorithm} to find a \emph{Hamiltonian Circuit}. The edges in sorted order have been provided to you. Draw the edges the algorithm adds to the Hamiltonian Circuit on the blank copy of the graph, and indicate for each edge in the chart whether you are using it or not.
+
+
+
+
+\tikzset{vtx/.style={draw, circle, inner sep=1pt},
+         lbl/.style={font=\scriptsize, inner sep=1pt, fill=white}}
+         
+%
+%---------------------------------------------- (1) the graph
+\begin{minipage}[t]{0.35\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[baseline=(current bounding box.north), ]
+  \gvertices
+  \foreach \i/\j/\k in {A/B/21, A/T/27, T/B/12, T/C/15, A/D/8, B/E/21, C/F/9, D/E/2, E/S/9, D/S/12, S/F/24, B/C/6, B/F/2, E/F/18, A/E/5}{
+    \draw (\i) -- node[midway,lbl]{\k} (\j);}
+%  \draw (A) -- node[lbl, pos=.6]{9} (C);
+
+
+\end{tikzpicture}
+\end{minipage}%
+%---------------------------------------------- (2) the chart
+\begin{minipage}[t]{0.28\textwidth}
+\vspace{0pt}\centering
+{\footnotesize
+\renewcommand{\arraystretch}{1}
+\begin{tabular}{|c|c|c|}
+\hline
+{edge} & {weight} & used? \\ \hline
+BF & 2 & \\ \hline
+DE & 2 & \\ \hline
+AE & 5 & \\ \hline
+BC & 6 & \\ \hline
+AD & 8 & \\ \hline
+CF & 9 & \\ \hline
+ES & 9  &\\ \hline
+BT & 12& \\ \hline
+DS & 12 &\\ \hline
+CT & 15 &\\ \hline
+EF & 18& \\ \hline
+AB & 21& \\ \hline
+BE & 21 &\\ \hline
+FS & 24 &\\ \hline
+AT & 27 &\\ \hline
+\end{tabular}
+}
+\end{minipage}%
+%
+%---------------------------------------------- (3) blank copy
+\begin{minipage}[t]{0.35\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[baseline=(current bounding box.north),vtx/.style={draw, circle, inner sep = 1 pt}, lbl/.style={font = \scriptsize, inner sep = 1 pt, fill = white}, ]
+  \gvertices
+\end{tikzpicture}
+\end{minipage}
+
+\bigskip
+
+List the vertices of the circuit starting at $A$: \hrulefill Total Weight \ans
+
+\bigskip
+
+\item Do you think you have found an optimal Hamiltonian circuit? Write a sentence explaining why or why not.
+\vfill
+
+\end{subproblems}
+
+\newpage
+
+%%%%%%%%%
+\newpage
+
+\fbox{Extra Credit} (5 points)
+\begin{enumerate}[\emph{a.}]
+\item Define a \emph{complete graph on 7 vertices}, called $K_7$.
+  \vfill
+  
+\item How many edges does $K_{7}$ have?
+  \vfill
+
+\item State a computation that would give the number of Hamiltonian
+  circuits on $K_7$. You do not need to calculate the value (although you may), but you should
+  give a calculation that could be plugged into a calculator to find the
+  value.
+  \vfill
+\end{enumerate}
+
+
+
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: LaTeX
+%%% TeX-master: t
+%%% End:

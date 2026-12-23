@@ -1,0 +1,490 @@
+\documentclass[12pt]{article}
+%packages
+\usepackage[top=1in, bottom=1in, left=.75in, right=.75in]{geometry}
+\usepackage{amsmath, enumerate, amssymb}
+\usepackage{fancyhdr}
+\usepackage{graphicx, xcolor, setspace, array, tabularx}
+\usepackage{txfonts}
+\usepackage{adjustbox}
+\usepackage{multicol,coordsys,pgfplots}
+\usepackage[scaled=0.86]{helvet}
+\usepackage{anyfontsize}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{calc,arrows.meta}
+
+%\usepackage{tikz, pgfplots}
+
+\usetikzlibrary{calc,trees,positioning,arrows,fit,shapes,through, backgrounds}
+\usetikzlibrary{patterns}
+
+\usetikzlibrary{decorations.markings}
+\usetikzlibrary{arrows}
+
+%\usepackage{pgfplots}
+
+
+% specials
+\renewcommand{\emph}[1]{\textsf{\textbf{#1}}}
+\def\ra{\rightarrow}
+\pgfplotsset{compat = newest}
+\newcommand{\blank}[1]{\rule{#1}{0.75pt}}
+\pgfplotsset{my style/.append style={axis x line=middle, axis y line=
+middle, xlabel={$x$}, ylabel={$y$}}}
+\newcommand{\be}{\begin{enumerate}}
+\newcommand{\ee}{\end{enumerate}}
+\newcommand{\ans}[1][1in]{\rule{#1}{.5pt}}
+\newcommand{\ul}[1]{\underline{#1}}
+\let\ds\displaystyle
+\def\continued{{\emph {Continued....}}}
+\def\continuing{{\emph {Problem \arabic{probcount} continued....}}\par\vskip 4pt}
+
+%page setup
+\parindent 0pt
+\parskip 4pt
+\pagestyle{fancy}
+\fancyfoot[C]{\emph{\thepage}}
+\fancyfoot[R]{} %%%%%% <-- Version Info
+\fancyhead[L]{\ifnum \value{page} > 1\relax\emph{Math F113X: Exam 3}\fi}
+\fancyhead[R]{\ifnum \value{page} > 1\relax\emph{Fall 2026}\fi}
+\headheight 15pt
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Problem Set up 
+%% REALLY?
+\newcounter{probcount}
+\newcounter{subprobcount}
+\newcommand{\thesubproblem}{\emph{\alph{subprobcount}.}}
+\def\problem#1{\setcounter{subprobcount}{0}%
+\addtocounter{probcount}{1}{\emph{\arabic{probcount}.\hskip 1em(#1)}}\par}
+\def\subproblem#1{\par\hangindent=1em\hangafter=0{%
+\addtocounter{subprobcount}{1}\thesubproblem\emph{#1}\hskip 1em}}
+\def\probskip{\vskip 10pt}
+\def\medprobskip{\vskip 2in}
+\def\subprobskip{\vskip 45pt}
+\def\bigprobskip{\vskip 4in}
+\newenvironment{subproblems}{%
+\begin{enumerate}%
+\setcounter{enumi}{\value{subprobcount}}%
+\renewcommand{\theenumi}{\emph{\alph{enumi}}}}%
+{\setcounter{subprobcount}{\value{enumi}}\end{enumerate}}
+
+%%%%%
+% Document Begins
+\begin{document}
+
+{\emph{\fontsize{26}{28}\selectfont Fall 2026 \hfill
+\hfill Math F113X}}
+
+\begin{center}
+{\emph{
+{\fontsize{32}{36}\selectfont Math F113X Exam 3}}
+}
+\end{center}
+
+\vfill
+\emph{\fontsize{18}{22}\selectfont Name:\underline{\hspace{2in}}\hspace{2cm} Instructor: \underline{\hspace{2in}}}\\
+
+
+\vfill
+{\fontsize{18}{22}\selectfont\emph{Rules:}}
+
+\begin{itemize}
+\item Partial credit will be awarded, but you must show your work.
+
+\item You may have a $3'' \times 5'' $ notecard with writing on both sides.
+
+\item Calculators are allowed. 
+
+\item Turn off anything that might go beep during the exam.
+
+\end{itemize}
+
+
+
+
+Good luck!
+
+\vfill
+\def\emptybox{\hbox to 2em{\vrule height 16pt depth 8pt width 0pt\hfil}}
+\def\tline{\noalign{\hrule}}
+\centerline{\vbox{\offinterlineskip
+{
+\bf\sf\fontsize{18pt}{22pt}\selectfont
+\hrule
+\halign{
+\vrule#&\strut\quad\hfil#\hfil\quad&\vrule#&\quad\hfil#\hfil\quad
+&\vrule#&\quad\hfil#\hfil\quad&\vrule#\cr
+height 3pt&\omit&&\omit&&\omit&\cr
+&Problem&&Possible&&Score&\cr\tline
+height 3pt&\omit&&\omit&&\omit&\cr
+&1&& 20 &&\emptybox&\cr\tline
+&2&& 20	&&\emptybox&\cr\tline
+&3&& 20	&&\emptybox&\cr\tline
+&4&& 20	&&\emptybox&\cr\tline
+&5&& 20	&&\emptybox&\cr\tline
+%&6&& 12	&&\emptybox&\cr\tline
+%&7&& 15	&&\emptybox&\cr\tline
+%&8&& 14	&&\emptybox&\cr\tline
+%&9&&	&&\emptybox&\cr\tline \tline \tline
+&Extra Credit&&(5)&&\emptybox&\cr\tline\tline \tline
+&Total&&100&&\emptybox&\cr
+}\hrule}}}
+
+\newpage
+
+
+\thispagestyle{empty}
+\addtocounter{page}{-1}
+this page intentionally left blank
+
+\newpage
+
+\problem{20 points}
+
+The table below contains  tasks to be completed for a project.
+
+\begin{tabular}{| c|c|c|}
+\hline
+task& time& dependencies/\\
+&(in minutes)&prerequisites\\
+\hline
+A&2&\\ \hline
+B&5&\\ \hline
+C&3&A\\ \hline
+D&7&A\\ \hline
+%E&1&B\\ \hline
+F&6&A\\ \hline
+G&4& C\\ \hline
+H&8&D,F\\ \hline
+%I&5&G\\ \hline
+J&6&B,G\\ \hline
+\end{tabular}
+
+\begin{subproblems}
+	\item Next to the table, create a \emph{digraph} representing the project.
+	\item Find a \emph{critical path} \ans[2in] and its corresponding \emph{critical time} \ans. What is the significance of the critical time?
+	\vfill
+	\item Create a \emph{priority list} using the \emph{decreasing time algorithm}. %(That is, create a priority list ordered by decreasing time.)
+	\vfill
+
+	\item How long would it take for one processor to complete all the tasks? \ans
+	\vfill
+	\item Is it possible for 2 processors to complete a schedule in exactly the critical time?  Why or why not? Provide a supporting calculation.
+	\vfill
+
+
+\end{subproblems}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%
+
+\problem{20 points}
+
+A project requires the completion of six tasks, described below. The corresponding digraph is also drawn.
+
+%\bigskip
+
+\begin{adjustbox}{valign=b}
+\begin{tabular}{|c|c|c|}
+  \hline
+  \textbf{Task} & \textbf{Time} & \textbf{Dependence} \\
+  \hline
+  A & 2 & \\
+  \hline
+  B & 9 & \\
+  \hline
+  C & 4 & A, B \\
+  \hline
+  D & 4 & C \\
+  \hline
+  E & 7 & C \\
+  \hline
+  F & 8 & B \\
+  \hline
+\end{tabular}
+\end{adjustbox}
+\hspace{2cm}
+\begin{adjustbox}{valign=b}
+
+\bigskip
+
+\begin{tikzpicture}[y = 1.2cm,vtx/.style={draw, circle, inner sep = 3pt},
+                    every label/.style={font=\scriptsize},
+                    myto/.style={-latex, shorten >=2pt, shorten <=2pt}]
+\node[vtx, label=above:{$A(2)$}] (A) at (0,2) {};
+\node[vtx, label=above:{$B(9)$}] (B) at (0,0) {};
+\node[vtx, label=above:{$C(4)$}] (C) at (2.5,2) {};
+\node[vtx, label=above:{$D(4)$}] (D) at (5,2) {};
+\node[vtx, label=above:{$E(7)$}] (E) at (5,1) {};
+\node[vtx, label=above:{$F(8)$}] (F) at (5,0) {};
+
+\foreach \i/\j in {A/C, B/C, C/D, C/E, B/F}{\draw[myto] (\i) -- (\j);}
+\end{tikzpicture}
+\end{adjustbox}
+
+\begin{subproblems}
+\item Build a \emph{schedule} for this project with two processors using the priority list
+\[ B \quad A \quad F \quad E \quad D \quad C \]
+
+The finishing time is \ans and the total idle time is \ans.
+
+\bigskip
+
+
+\hspace*{-.25in}	
+\begin{tabular}{c || c}
+time &   \quad \hspace{6in} \quad \\ \hline
+ready& \\ \hline
+done& \\ \hline
+\end{tabular}
+
+%\vspace{1.5cm}
+
+%\bigskip
+
+\hspace*{-.25in}
+\begin{tikzpicture}[scale=.65]
+\foreach \x in {0,1,...,25}{
+	\node[font = \scriptsize]  at (\x,2.5){$\x$};
+	\draw[] (\x,0) -- (\x,2);
+	}
+	
+\foreach \x in {0,5,...,25}{
+	\node[font = \scriptsize]  at (\x,2.5){$\x$};
+	\draw[line width = 1.8 pt] (\x,0) -- (\x,2);
+	}
+		
+\foreach \y in {0,1,2}{\draw[] (-2,\y)--(25,\y);}
+
+\end{tikzpicture}
+
+%\bigskip
+
+%\item What is a critical path in this digraph? \ans What is the critical time? \ans 
+
+	\item Use the \emph{Backflow algorithm} to assign critical numbers to each vertex in the graph above.
+	
+	\item Create a \emph{priority list} using the \emph{critical time algorithm}. %(That is, create a priority list ordered by decreasing \emph{critical} time.)
+	
+	\vfill
+	
+
+
+\item Construct a schedule using priority list $\ B \quad A \quad F \quad E \quad D \quad C \ $ with three processors.
+
+
+\hspace*{-.25in}	
+\begin{tabular}{c || c}
+time &   \quad \hspace{6in} \quad \\ \hline
+ready& \\ \hline
+done& \\ \hline
+\end{tabular}
+
+%\vspace{1.5cm}
+
+%\bigskip
+
+\hspace*{-.25in}
+\begin{tikzpicture}[scale=.65]
+\foreach \x in {0,1,...,25}{
+	\node[font = \scriptsize]  at (\x,3.5){$\x$};
+	\draw[] (\x,0) -- (\x,3);
+	}
+	
+\foreach \x in {0,5,...,25}{
+%	\node[font = \scriptsize]  at (\x,2.5){$\x$};
+	\draw[line width = 1.8 pt] (\x,0) -- (\x,3);
+	}
+		
+\foreach \y in {0,1,2,3}{\draw[] (-2,\y)--(25,\y);}
+
+\end{tikzpicture}
+
+Is this optimal? How do you know?
+\vfill
+
+
+\end{subproblems}
+
+
+
+\newpage
+
+%%%%%%%%%%%%%%
+
+\problem{20 points} Answer the following:
+
+\begin{subproblems}
+%\item What does it mean to \emph{encrypt} a message?
+
+%\vfill
+
+\item What does \emph{ciphertext} refer to?
+
+
+\vfill
+
+\item \emph{Decrypt} the word \fbox{\sffamily{ S  E  J  P  A  N }} if it was encrypted using a \emph{shift cipher} (Casear shift) with shift 22 (mapping A to W).
+
+\vfill
+
+\item \emph{Encrypt} the word \fbox{\sffamily{ B A  N  A  N  A }} using a \emph{shift cipher} (Caesar shift) with shift 5 (A $\to$ F).
+
+\vfill
+
+\item \emph{Encrypt} the word \fbox{\sffamily{T H A N K S}} using the following \emph{substitution cipher}:
+
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l||*{26}{c|}}
+  \hline
+  plain & A & B & C & D & E & F & G & H & I & J & K & L & M & N & O & P & Q & R & S & T & U & V & W & X & Y & Z \\
+  \hline
+  cipher & D & M & X & E & S & H & C & O & F & K & L & U & A & B & Z & N & P & R & G & I & T & Q & Y & W & J & V \\
+  \hline
+\end{tabular}
+
+\vfill
+
+\item \emph{Decrypt} the ciphertext \fbox{\sffamily{H Z T R I \ \ S S B U F A \ \ S G}} using the same \emph{substitution cipher}. Write your answer as (an) understandable word(s).
+
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l||*{26}{c|}}
+  \hline
+  plain & A & B & C & D & E & F & G & H & I & J & K & L & M & N & O & P & Q & R & S & T & U & V & W & X & Y & Z \\
+  \hline
+  cipher & D & M & X & E & S & H & C & O & F & K & L & U & A & B & Z & N & P & R & G & I & T & Q & Y & W & J & V \\
+  \hline
+\end{tabular}
+
+\vfill
+
+
+\end{subproblems}
+
+\newpage
+
+\problem{20 points} Give brief answers to the following
+  \begin{subproblems}
+  \item A long encrypted message is found to have \emph{X} and
+    \emph{Q} as its most frequent letters.
+    Assuming the plaintext was in English, does this give a clue
+    as to whether a \emph{ substitution cipher} or a \emph{ transposition
+      cipher} was
+    used? Explain.
+    
+    \vfill
+
+  \item When using a \emph{substitution cipher},
+    why might a shorter message be more secure than a longer one?
+    
+  % \item If you are encrypting messages with a transposition cipher,
+  %   are shorter messages or longer messages more vulnerable to brute-force
+  %   unscrambling? Why?
+  % \item If you are encrypting messages with a
+  %   substitution cipher,
+  %   are shorter messages or longer messages more vulnerable to frequency
+  %   analysis? Why?
+  
+  \vfill
+
+  \item Why is \emph{TRAM} a better keyword for a \emph{ Vign\`{e}re
+    cipher}
+    than \emph{MEME}?
+    
+    \vfill
+  \item Why is \emph{TAPED} a better keyword for a \emph{ transposition
+    cipher} than \emph{HILLY}?
+    
+    \vfill
+    
+    \item What is the difference between \emph{decrypting} a message and \emph{breaking / cracking} a message?
+    
+    \vfill
+  \end{subproblems}
+  
+  \newpage
+  %%%%%%%%%%%
+\problem{20 points} 
+
+\begin{subproblems} 
+\item   \emph{Encrypt} the message 
+\fbox{\textsf{F A I R B A N K S}} using a \emph{tabular transposition} cipher with the encryption keyword \emph{T I M E}.
+
+\vfill
+\item \emph{Decrypt} the message 
+\fbox{
+\textsf{T L X W E \ \ N I R D S \ \  Z A} 
+}
+if it was encrypted using a  \emph{tabular transposition} cipher with the encryption keyword \emph{T I M E}. (Include any ``junk'' characters as part of your answer!)
+
+\vfill
+
+\item \emph{Decrypt} the message \fbox{\textsf{S C Z D H \ \  U  H G}} if it was encrypted with a \emph{Vigen\`ere cipher} with keyword \emph{DOG}
+
+\vfill
+
+\item \emph{Encrypt} the message \fbox{\textsf{G I R A F F E}} if it was encrypted with a \emph{progressive Caesar shift / sequential shift} with initial shift of 4 (A $\to$ E).
+
+\vfill
+\end{subproblems}
+
+
+%%%%%%%%%
+\newpage
+
+
+\emph{Extra Credit (5 points)}
+
+The message \fbox{\textsf{MIREW NISTN IGOC}} was encrypted
+  using a \emph{double transposition cipher} with the first keyword
+ \emph{KEY} and the second keyword \emph{WORD}.
+  
+  What was the original message?
+
+\newpage
+this page intentionally left blank
+\newpage
+%%%%%%%%%%
+
+\begin{center}
+{\Large  A Tabula Recta}
+\end{center}
+
+
+
+\vspace{.5in}
+
+\makeatletter
+\newcommand{\Letter}[1]{\@Alph{#1}}
+\makeatother
+
+\def\r{.6}
+\hspace*{-.5in}
+\begin{tikzpicture}
+% "Plain Text" centered heading above the table columns
+\path (14*\r+1*\r, 27*\r+0.55) node {\textbf{\Large{Plain Text}}};
+\draw[step=\r] (0,0) grid (28*\r,27*\r);
+\foreach \i in {1,2,...,26}{\path (\i*\r+1/2*\r +1*\r, 27*\r-1/2*\r) node {\textbf{\Letter{\i}}};}%
+\foreach \i in {1,2,...,26}{\path (1/2*\r+1*\r, 26*\r-\i*\r+1/2*\r) node {\textbf{\Letter{\i}}};}%
+\foreach \i in {1,2,...,26}{\path let \n1 = {int(\i-1)} in  (1/2*\r, 26*\r-\i*\r+1/2*\r) node {\n1};}%
+\draw[line width = .75mm] (0,26*\r) -- (28*\r, 26*\r);
+\draw[line width = .75mm] (\r+1*\r,0) -- (\r+1*\r, 27*\r);
+% "Cipher text Shift" vertical label on the left, reading bottom to top
+\node[rotate=90] at (-0.45, 13*\r) {\textbf{\Large{Cipher text Shift}}};
+\foreach \i in {1,2,...,26}
+	\foreach \j in {1,2,...,26}{
+		{\path let \n1 = {int(mod((\j-1)+(\i-1), 26)+1} in (\i*\r+1/2*\r+1*\r, 27*\r-\j*\r - 1/2*\r) node {\Letter{\n1}};
+		}}
+\end{tikzpicture}
+
+
+
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: LaTeX
+%%% TeX-master: t
+%%% End:
